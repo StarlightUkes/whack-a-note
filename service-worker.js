@@ -1,4 +1,4 @@
-const CACHE_NAME = "whack-a-note-v12-register-aware-fifth";
+const CACHE_NAME = "whack-a-note-v13-root-on-one";
 const APP_SHELL = [
   "./",
   "./index.html",
