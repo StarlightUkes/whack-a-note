@@ -322,7 +322,7 @@
       <a href="https://starlightukes.com" target="_blank" rel="noopener noreferrer">Starlight Ukes</a>
     </p>
     <p id="modeInstructions" class="subtitle">
-      In Root Mode, after a one-measure count-in, the first note appears on beat 1. You have the full measure to find it, then play it on the next beat 1. As the reference tone sounds for the note you just played, the next note appears immediately on that same beat 1.
+      In Root Mode, after a one-measure count-in, the first note appears on beat 1. Find it and play it on the next beat 1, when the reference tone sounds. Each subsequent note appears on beat 2; prepare on beats 2–4 and play on the following beat 1.
     </p>
 
       <div class="instrument-ranges">
@@ -410,8 +410,8 @@
       <ul>
         <li>
           <strong>Root Mode:</strong> After a one-measure count-in, the first note appears on beat 1.
-          Use the full measure to find it and play it on the next beat 1. At that same downbeat,
-          the reference tone sounds and the next note appears.
+          Use the full measure to find it and play it on the next beat 1, when the reference tone sounds.
+          Each subsequent note appears on beat 2; prepare on beats 2–4 and play on the following beat 1.
         </li>
         <li>
           <strong>Root–Fifth Mode:</strong> After the count-in, the first root appears on beat 2.
@@ -430,7 +430,7 @@
         </li>
         <li>Set a comfortable tempo and choose a practice time. The default is 3 minutes; enter 0 for an unlimited session.</li>
         <li>Press <strong>Start</strong>.</li>
-        <li>In Root Mode, listen to the full count-in measure. The first note appears on beat 1; use the full measure to find it and play it on the next beat 1.</li>
+        <li>In Root Mode, listen to the full count-in measure. The first note appears on beat 1; play it on the next beat 1. Subsequent notes appear on beat 2; prepare on beats 2–4 and play on the following beat 1.</li>
         <li>Play on beat 1 and listen to the reference tone to check your pitch. The wood-block metronome marks every beat, with a stronger downbeat.</li>
       </ol>
 
@@ -564,7 +564,7 @@
         modeInstructions.innerHTML =
           "After a one-measure count-in, the first note appears on beat 1. " +
           "Use the full measure to find it and play it on the next beat 1. " +
-          "The reference tone sounds on that downbeat while the next note appears.";
+          "The reference tone sounds on that downbeat. Each subsequent note appears on beat 2; prepare on beats 2–4 and play on the following beat 1.";
       }
     }
 
@@ -856,7 +856,7 @@
           statusDisplay.textContent =
             mode === "rootFifth"
               ? "Running — play root on 1, fifth on 2; next root appears on 3"
-              : "Running — see on 1; play on the next 1";
+              : "Running — play on 1; next note appears on 2";
         });
       }
 
@@ -894,14 +894,14 @@
           });
         }
       } else {
-        // Root Mode is a continuous one-measure cycle. The first prompt appears
-        // on beat 1 after the count-in. On each later beat 1, sound the previous
-        // prompt as the reference pitch and immediately display the next prompt.
-        if (beat === 1) {
-          if (measure >= 2 && currentNote) {
-            playNote(time, currentNote.frequency, secondsPerBeat * 0.72);
-          }
+        // Root Mode: the first prompt appears on beat 1 after the count-in.
+        // On later downbeats, sound the current note; keep it visible until
+        // beat 2, when the next prompt appears for the following downbeat.
+        if (measure >= 2 && beat === 1 && currentNote) {
+          playNote(time, currentNote.frequency, secondsPerBeat * 0.72);
+        }
 
+        if ((measure === 1 && beat === 1) || (measure >= 2 && beat === 2)) {
           currentNote = chooseRandomNote();
           const noteForNextDownbeat = currentNote;
 

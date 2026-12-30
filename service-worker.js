@@ -1,4 +1,4 @@
-const CACHE_NAME = "whack-a-note-v13-root-on-one";
+const CACHE_NAME = "whack-a-note-v14-root-followups-on-two";
 const APP_SHELL = [
   "./",
   "./index.html",
